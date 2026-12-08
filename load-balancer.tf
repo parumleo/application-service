@@ -1,5 +1,5 @@
 resource "aws_lb" "application" {
-  name_prefix        = "ord-"
+  name_prefix        = "orders-"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.load_balancer.id]
@@ -10,14 +10,14 @@ resource "aws_lb" "application" {
 
 resource "aws_lb_target_group" "application" {
   name_prefix = "ord-"
-  port        = var.service_port
+  port        = 9090
   protocol    = "HTTP"
   vpc_id      = data.aws_vpc.selected.id
   target_type = "instance"
 
   health_check {
     enabled             = true
-    path                = "/health"
+    path                = "/probe"
     protocol            = "HTTP"
     port                = "traffic-port"
     matcher             = "200"
