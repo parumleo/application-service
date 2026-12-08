@@ -1,5 +1,5 @@
 resource "aws_cloudwatch_metric_alarm" "target_availability" {
-  alarm_name_prefix   = "orders-target-unhealthy-"
+  alarm_name = "orders-target-unhealthy"
   alarm_description   = "Application target availability"
   namespace           = "AWS/ApplicationELB"
   metric_name         = "UnHealthyHostCount"
